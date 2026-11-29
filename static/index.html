@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8K CLUB</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+<header>
+    <h1>8K CLUB</h1>
+    <p>ONLINE COLOUR GAME</p>
+</header>
+
+<section id="auth" class="card">
+    <h2>Welcome</h2>
+    <input id="username" placeholder="Username">
+    <input id="password" type="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <button onclick="register()">Register</button>
+    <p id="message"></p>
+</section>
+
+<section id="game" class="card" hidden>
+    <h2>Live Game</h2>
+    <p>Period: <b id="period">Loading...</b></p>
+    <div id="timer">30</div>
+    <p>Virtual Coins: <b id="coins">100</b></p>
+
+    <h3>Select Colour</h3>
+    <button class="green" onclick="guess('Green')">GREEN</button>
+    <button class="red" onclick="guess('Red')">RED</button>
+    <button class="violet" onclick="guess('Violet')">VIOLET</button>
+
+    <p id="result"></p>
+    <h3>Result History</h3>
+    <div id="history"></div>
+
+    <div id="admin" hidden>
+        <h3>Admin Preview</h3>
+        <p id="preview"></p>
+    </div>
+
+    <button onclick="logout()">Logout</button>
+</section>
+
+<footer>Demo Game · Free Virtual Coins Only</footer>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+  </html>
