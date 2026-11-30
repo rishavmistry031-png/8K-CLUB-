@@ -3,52 +3,171 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>8K CLUB</title>
-<link rel="stylesheet" href="/static/style.css">
+<title>8K CLUB - Demo Game</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(160deg,#ff9b16,#ff590d);
+ color:white;
+}
+header{
+ background:#171717;
+ padding:18px;
+ text-align:center;
+ font-size:26px;
+ font-weight:bold;
+ color:#ffbd28;
+ border-bottom:3px solid #ffcf36;
+}
+.container{max-width:480px;margin:auto;padding:18px}
+.card{
+ background:#171717;
+ border-radius:18px;
+ padding:20px;
+ margin:15px 0;
+ box-shadow:0 5px 15px #9b390d66;
+}
+h2{text-align:center;color:#ffbd28}
+input{
+ width:100%;
+ padding:15px;
+ margin:8px 0;
+ border:0;
+ border-radius:10px;
+ background:#292929;
+ color:white;
+ font-size:16px;
+}
+button{
+ border:0;
+ padding:13px;
+ border-radius:12px;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.mainbtn{
+ width:100%;
+ background:linear-gradient(#ffd13d,#ff9411);
+ color:#222;
+ margin-top:10px;
+}
+.secondary{
+ width:100%;
+ background:#a94c19;
+ color:white;
+ margin-top:10px;
+}
+.colors{display:flex;gap:10px;margin-top:15px}
+.colors button{flex:1;color:white}
+.red{background:#e52c2c}
+.green{background:#16a65b}
+.violet{background:#8b43d6}
+.stat{
+ display:flex;
+ justify-content:space-between;
+ background:#292929;
+ padding:15px;
+ border-radius:12px;
+ margin:10px 0;
+}
+#history p{
+ background:#292929;
+ padding:12px;
+ border-radius:8px;
+ margin:7px 0;
+}
+.small{text-align:center;color:#ddd;font-size:13px}
+#game,#admin{display:none}
+footer{text-align:center;padding:20px;color:#fff}
+</style>
 </head>
+
 <body>
 
+<header>🟡 8K CLUB</header>
+
 <div class="container">
-<header>
-    <h1>8K CLUB</h1>
-    <p>ONLINE COLOUR GAME</p>
-</header>
 
+<!-- LOGIN REGISTER -->
 <section id="auth" class="card">
-    <h2>Welcome</h2>
-    <input id="username" placeholder="Username">
-    <input id="password" type="password" placeholder="Password">
-    <button onclick="login()">Login</button>
-    <button onclick="register()">Register</button>
-    <p id="message"></p>
+<h2>WELCOME TO 8K CLUB</h2>
+<p class="small">Demo Colour Game</p>
+
+<input id="username" placeholder="Username" autocomplete="username">
+<input id="password" type="password" placeholder="Password" autocomplete="current-password">
+
+<button class="mainbtn" onclick="register()">REGISTER</button>
+<button class="secondary" onclick="login()">LOGIN</button>
+
+<p id="message" class="small"></p>
 </section>
 
-<section id="game" class="card" hidden>
-    <h2>Live Game</h2>
-    <p>Period: <b id="period">Loading...</b></p>
-    <div id="timer">30</div>
-    <p>Virtual Coins: <b id="coins">100</b></p>
+<!-- GAME -->
+<section id="game">
 
-    <h3>Select Colour</h3>
-    <button class="green" onclick="guess('Green')">GREEN</button>
-    <button class="red" onclick="guess('Red')">RED</button>
-    <button class="violet" onclick="guess('Violet')">VIOLET</button>
+<div class="card">
+<h2>👑 8K CLUB</h2>
 
-    <p id="result"></p>
-    <h3>Result History</h3>
-    <div id="history"></div>
+<div class="stat">
+<span>Demo Coins</span>
+<strong id="coins">100</strong>
+</div>
 
-    <div id="admin" hidden>
-        <h3>Admin Preview</h3>
-        <p id="preview"></p>
-    </div>
+<div class="stat">
+<span>Period</span>
+<strong id="period">000001</strong>
+</div>
 
-    <button onclick="logout()">Logout</button>
+<div class="stat">
+<span>Time Remaining</span>
+<strong><span id="timer">30</span> Sec</strong>
+</div>
+</div>
+
+<div class="card">
+<h2>🎮 COLOUR GAME</h2>
+<p class="small">Choose one colour for this round</p>
+
+<div class="colors">
+<button class="green" onclick="guess('Green')">GREEN</button>
+<button class="violet" onclick="guess('Violet')">VIOLET</button>
+<button class="red" onclick="guess('Red')">RED</button>
+</div>
+
+<p id="result" class="small"></p>
+</div>
+
+<div id="admin" class="card">
+<h2>👑 ADMIN PANEL</h2>
+<p id="preview"></p>
+<p class="small">শুধু নিজের Demo Game-এর Admin Preview</p>
+</div>
+
+<div class="card">
+<h2>📜 GAME HISTORY</h2>
+<div id="history">
+<p class="small">No history yet</p>
+</div>
+</div>
+
+<div class="card">
+<button class="secondary" onclick="logout()">LOGOUT</button>
+</div>
+
 </section>
 
-<footer>Demo Game · Free Virtual Coins Only</footer>
+<footer>
+8K CLUB · Demo Game Only<br>
+No real money · No deposits · No withdrawals
+</footer>
+
 </div>
 
 <script src="/static/app.js"></script>
+
 </body>
-  </html>
+</html>
