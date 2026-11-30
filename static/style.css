@@ -1,159 +1,278 @@
 * {
     box-sizing: border-box;
-    margin: 0;
-    padding: 0;
 }
 
 body {
+    margin: 0;
     font-family: Arial, sans-serif;
-    background: linear-gradient(160deg, #ff9b16, #ff590d);
-    color: #fff;
-    min-height: 100vh;
+    background: linear-gradient(180deg, #ff941f, #ed570c);
+    color: white;
 }
 
-header {
+.topbar {
     background: #171717;
-    padding: 20px;
-    text-align: center;
-    font-size: 28px;
-    font-weight: 900;
-    color: #ffbd28;
-    border-bottom: 3px solid #ffcf36;
-    letter-spacing: 2px;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
 }
 
-.container {
-    width: 100%;
-    max-width: 480px;
-    margin: auto;
-    padding: 16px;
+.topbar h2 {
+    color: #ffcf28;
+    margin: 5px;
+}
+
+.balance {
+    background: #292929;
+    border: 1px solid #ffbd32;
+    padding: 12px;
+    border-radius: 25px;
+}
+
+main {
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 12px;
 }
 
 .card {
     background: #171717;
-    border: 1px solid #383838;
+    padding: 18px;
     border-radius: 18px;
-    padding: 20px;
-    margin: 15px 0;
-    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.25);
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px #0005;
 }
 
-h2 {
+h2, h3 {
     text-align: center;
-    color: #ffbd28;
-    margin-bottom: 15px;
 }
 
-input {
+input[type="text"],
+input[type="password"] {
     width: 100%;
-    padding: 15px;
+    padding: 14px;
     margin: 8px 0;
-    border: 1px solid #444;
+    border: 1px solid #555;
     border-radius: 10px;
     background: #292929;
     color: white;
     font-size: 16px;
-    outline: none;
-}
-
-input:focus {
-    border-color: #ffbd28;
 }
 
 button {
     border: none;
-    padding: 14px;
-    border-radius: 12px;
+    padding: 12px;
+    margin: 4px;
+    border-radius: 9px;
+    background: #e98b19;
+    color: white;
     font-size: 15px;
     font-weight: bold;
     cursor: pointer;
-    transition: 0.2s;
 }
 
 button:active {
-    transform: scale(0.97);
+    transform: scale(0.96);
 }
 
-.mainbtn {
+#auth button {
     width: 100%;
-    background: linear-gradient(#ffd13d, #ff9411);
-    color: #222;
-    margin-top: 10px;
 }
 
-.secondary {
-    width: 100%;
-    background: #a94c19;
-    color: white;
-    margin-top: 10px;
+.round-info {
+    background: #292929;
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+    margin-bottom: 18px;
 }
 
-.colors {
+.colour-buttons {
     display: flex;
-    gap: 10px;
-    margin-top: 18px;
+    gap: 8px;
 }
 
-.colors button {
+.colour-buttons button {
     flex: 1;
-    color: white;
-}
-
-.red {
-    background: #e52c2c;
+    padding: 17px 5px;
 }
 
 .green {
-    background: #16a65b;
+    background: #079b59;
 }
 
 .violet {
-    background: #8b43d6;
+    background: #9238d5;
 }
 
-.stat {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.red {
+    background: #d91f32;
+}
+
+.number-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
     background: #292929;
-    padding: 15px;
-    border-radius: 12px;
-    margin: 10px 0;
+    padding: 12px;
+    border-radius: 15px;
+}
+
+.number-grid button {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    font-size: 23px;
+    background: linear-gradient(145deg, #fff, #ff5365);
+    color: #d92742;
+    border: 4px solid #f6b5b5;
+}
+
+.number-grid button:nth-child(2),
+.number-grid button:nth-child(4),
+.number-grid button:nth-child(7),
+.number-grid button:nth-child(10) {
+    background: linear-gradient(145deg, #fff, #26c878);
+    color: #087d49;
+}
+
+.number-grid button:nth-child(1),
+.number-grid button:nth-child(6) {
+    background: linear-gradient(145deg, #fff, #ad61e9);
+    color: #8028c1;
+}
+
+.big-small {
+    display: flex;
+    gap: 10px;
+}
+
+.big-small button {
+    flex: 1;
+    padding: 16px;
+}
+
+.big-small button:first-child {
+    background: #ed9b29;
+}
+
+.big-small button:last-child {
+    background: #2378d9;
+}
+
+#history {
+    background: #292929;
+    border-radius: 10px;
+    padding: 10px;
+    max-height: 300px;
+    overflow-y: auto;
 }
 
 #history p {
-    background: #292929;
-    padding: 12px;
-    border-radius: 8px;
-    margin: 7px 0;
+    padding: 9px;
+    border-bottom: 1px solid #555;
+    font-size: 14px;
 }
 
-.small {
-    text-align: center;
-    color: #ddd;
-    font-size: 13px;
-    line-height: 1.6;
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: #000b;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 1000;
 }
 
-#game,
-#admin {
+.popup-overlay[hidden] {
     display: none;
 }
 
-footer {
-    text-align: center;
-    padding: 20px;
-    color: white;
-    font-size: 13px;
-    line-height: 1.8;
+.bet-popup {
+    width: 100%;
+    max-width: 600px;
+    background: #111;
+    border-radius: 25px 25px 0 0;
+    padding: 22px 15px;
+    box-shadow: 0 -5px 25px #0007;
 }
 
-@media (max-width: 360px) {
-    .container {
-        padding: 10px;
-    }
+.bet-popup h2 {
+    background: #32a878;
+    padding: 16px;
+    border-radius: 15px;
+    margin-top: 0;
+}
 
-    .card {
-        padding: 15px;
+#selectedBet {
+    background: #292929;
+    padding: 14px;
+    text-align: center;
+    border-radius: 8px;
+    margin: 12px 0 22px;
+    font-weight: bold;
+}
+
+.bet-popup h3 {
+    text-align: left;
+    font-size: 16px;
+    margin-top: 20px;
+}
+
+.amount-options,
+.multiplier-options {
+    display: flex;
+    gap: 5px;
+    justify-content: space-between;
+}
+
+.amount-options button,
+.multiplier-options button {
+    flex: 1;
+    background: #30271f;
+    padding: 13px 3px;
+}
+
+.quantity {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.quantity button {
+    background: #32a878;
+    font-size: 22px;
+    width: 45px;
+}
+
+#quantity {
+    background: #292929;
+    padding: 12px 35px;
+    border: 1px solid #555;
+}
+
+.bet-popup label {
+    display: block;
+    margin: 22px 0;
+}
+
+#totalAmount {
+    color: #32d69b;
+}
+
+.bet-popup > button {
+    width: 47%;
+    padding: 16px 5px;
+}
+
+.bet-popup > button:last-child {
+    background: #32a878;
+}
+
+@media (max-width: 380px) {
+    .amount-options button,
+    .multiplier-options button {
+        font-size: 12px;
     }
 }
