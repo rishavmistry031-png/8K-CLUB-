@@ -1,170 +1,129 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>8K CLUB - Demo Game</title>
-
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:linear-gradient(160deg,#ff9b16,#ff590d);
- color:white;
-}
-header{
- background:#171717;
- padding:18px;
- text-align:center;
- font-size:26px;
- font-weight:bold;
- color:#ffbd28;
- border-bottom:3px solid #ffcf36;
-}
-.container{max-width:480px;margin:auto;padding:18px}
-.card{
- background:#171717;
- border-radius:18px;
- padding:20px;
- margin:15px 0;
- box-shadow:0 5px 15px #9b390d66;
-}
-h2{text-align:center;color:#ffbd28}
-input{
- width:100%;
- padding:15px;
- margin:8px 0;
- border:0;
- border-radius:10px;
- background:#292929;
- color:white;
- font-size:16px;
-}
-button{
- border:0;
- padding:13px;
- border-radius:12px;
- font-size:16px;
- font-weight:bold;
- cursor:pointer;
-}
-.mainbtn{
- width:100%;
- background:linear-gradient(#ffd13d,#ff9411);
- color:#222;
- margin-top:10px;
-}
-.secondary{
- width:100%;
- background:#a94c19;
- color:white;
- margin-top:10px;
-}
-.colors{display:flex;gap:10px;margin-top:15px}
-.colors button{flex:1;color:white}
-.red{background:#e52c2c}
-.green{background:#16a65b}
-.violet{background:#8b43d6}
-.stat{
- display:flex;
- justify-content:space-between;
- background:#292929;
- padding:15px;
- border-radius:12px;
- margin:10px 0;
-}
-#history p{
- background:#292929;
- padding:12px;
- border-radius:8px;
- margin:7px 0;
-}
-.small{text-align:center;color:#ddd;font-size:13px}
-#game,#admin{display:none}
-footer{text-align:center;padding:20px;color:#fff}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8K CLUB - Demo Game</title>
+    <link rel="stylesheet" href="/static/style.css">
 </head>
-
 <body>
 
-<header>🟡 8K CLUB</header>
+<header class="topbar">
+    <h2>8K CLUB</h2>
+    <div class="balance">Demo Coins: <span id="coins">100</span></div>
+</header>
 
-<div class="container">
+<main>
 
-<!-- LOGIN REGISTER -->
 <section id="auth" class="card">
-<h2>WELCOME TO 8K CLUB</h2>
-<p class="small">Demo Colour Game</p>
+    <h2>Welcome to 8K CLUB</h2>
 
-<input id="username" placeholder="Username" autocomplete="username">
-<input id="password" type="password" placeholder="Password" autocomplete="current-password">
+    <input id="username" type="text" placeholder="Username">
+    <input id="password" type="password" placeholder="Password">
 
-<button class="mainbtn" onclick="register()">REGISTER</button>
-<button class="secondary" onclick="login()">LOGIN</button>
+    <button onclick="register()">Register</button>
+    <button onclick="login()">Login</button>
 
-<p id="message" class="small"></p>
+    <p id="message"></p>
 </section>
 
-<!-- GAME -->
-<section id="game">
+<section id="game" class="card" hidden>
 
-<div class="card">
-<h2>👑 8K CLUB</h2>
+    <h2>Wingo 30S</h2>
 
-<div class="stat">
-<span>Demo Coins</span>
-<strong id="coins">100</strong>
-</div>
+    <div class="round-info">
+        <p>Period: <span id="period"></span></p>
+        <h2>Time Remaining: <span id="timer">30</span>s</h2>
+    </div>
 
-<div class="stat">
-<span>Period</span>
-<strong id="period">000001</strong>
-</div>
+    <h3>Select Colour</h3>
 
-<div class="stat">
-<span>Time Remaining</span>
-<strong><span id="timer">30</span> Sec</strong>
-</div>
-</div>
+    <div class="colour-buttons">
+        <button class="green" onclick="openBet('Colour','Green')">Green</button>
+        <button class="violet" onclick="openBet('Colour','Violet')">Violet</button>
+        <button class="red" onclick="openBet('Colour','Red')">Red</button>
+    </div>
 
-<div class="card">
-<h2>🎮 COLOUR GAME</h2>
-<p class="small">Choose one colour for this round</p>
+    <h3>Select Number</h3>
 
-<div class="colors">
-<button class="green" onclick="guess('Green')">GREEN</button>
-<button class="violet" onclick="guess('Violet')">VIOLET</button>
-<button class="red" onclick="guess('Red')">RED</button>
-</div>
+    <div class="number-grid">
+        <button onclick="openBet('Number','0')">0</button>
+        <button onclick="openBet('Number','1')">1</button>
+        <button onclick="openBet('Number','2')">2</button>
+        <button onclick="openBet('Number','3')">3</button>
+        <button onclick="openBet('Number','4')">4</button>
+        <button onclick="openBet('Number','5')">5</button>
+        <button onclick="openBet('Number','6')">6</button>
+        <button onclick="openBet('Number','7')">7</button>
+        <button onclick="openBet('Number','8')">8</button>
+        <button onclick="openBet('Number','9')">9</button>
+    </div>
 
-<p id="result" class="small"></p>
-</div>
+    <h3>Big / Small</h3>
 
-<div id="admin" class="card">
-<h2>👑 ADMIN PANEL</h2>
-<p id="preview"></p>
-<p class="small">শুধু নিজের Demo Game-এর Admin Preview</p>
-</div>
+    <div class="big-small">
+        <button onclick="openBet('Big/Small','Big')">Big</button>
+        <button onclick="openBet('Big/Small','Small')">Small</button>
+    </div>
 
-<div class="card">
-<h2>📜 GAME HISTORY</h2>
-<div id="history">
-<p class="small">No history yet</p>
-</div>
-</div>
+    <p id="result"></p>
 
-<div class="card">
-<button class="secondary" onclick="logout()">LOGOUT</button>
-</div>
+    <h3>Game History</h3>
+    <div id="history"></div>
 
+    <section id="admin" hidden>
+        <h3>Admin Preview</h3>
+        <p id="preview"></p>
+    </section>
+
+    <button onclick="logout()">Logout</button>
 </section>
 
-<footer>
-8K CLUB · Demo Game Only<br>
-No real money · No deposits · No withdrawals
-</footer>
+</main>
 
+<!-- Demo Bet Popup -->
+<div id="betPopup" class="popup-overlay" hidden>
+    <div class="bet-popup">
+
+        <h2>Wingo 30S</h2>
+        <div id="selectedBet">Select Green</div>
+
+        <h3>Amount</h3>
+        <div class="amount-options">
+            <button onclick="selectAmount(1)">1</button>
+            <button onclick="selectAmount(10)">10</button>
+            <button onclick="selectAmount(100)">100</button>
+            <button onclick="selectAmount(1000)">1000</button>
+        </div>
+
+        <h3>Quantity</h3>
+        <div class="quantity">
+            <button onclick="changeQuantity(-1)">−</button>
+            <span id="quantity">1</span>
+            <button onclick="changeQuantity(1)">+</button>
+        </div>
+
+        <h3>Multiplier</h3>
+        <div class="multiplier-options">
+            <button onclick="selectMultiplier(1)">X1</button>
+            <button onclick="selectMultiplier(5)">X5</button>
+            <button onclick="selectMultiplier(10)">X10</button>
+            <button onclick="selectMultiplier(20)">X20</button>
+            <button onclick="selectMultiplier(50)">X50</button>
+            <button onclick="selectMultiplier(100)">X100</button>
+        </div>
+
+        <label>
+            <input type="checkbox" id="agreeRules">
+            Agree Demo Rules
+        </label>
+
+        <p>Total Amount: <strong id="totalAmount">1</strong> Demo Coins</p>
+
+        <button onclick="closeBet()">Cancel</button>
+        <button onclick="confirmBet()">Confirm Demo Bet</button>
+
+    </div>
 </div>
 
 <script src="/static/app.js"></script>
