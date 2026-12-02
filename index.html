@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#e96516">
+  <title>8K.CLUB Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn">☰</button>
+  <div class="brand"><span class="crown">♛</span><b>8K</b><strong>CLUB</strong></div>
+  <div class="wallet"><small>Wallet Balance</small><b id="balance">₹0.00</b></div>
+  <button class="avatar" data-page="profile">●</button>
+</header>
+
+<main>
+  <section class="page active" id="home">
+    <h3 class="section-title">🔥 Popular Games</h3>
+    <div class="popular-grid">
+      <button class="game-card" data-period="30 Sec"><b>WINGO</b><strong>30 Sec</strong><span>🚀</span></button>
+      <button class="game-card" data-period="1 Min"><b>WINGO</b><strong>1 Min</strong><span>🚀</span></button>
+      <button class="game-card" data-period="3 Min"><b>WINGO</b><strong>3 Min</strong><span>🚀</span></button>
+      <button class="game-card" data-period="5 Min"><b>WINGO</b><strong>5 Min</strong><span>🚀</span></button>
+    </div>
+    <div class="dark-strip"><b>🏆 WINNING NOW</b><span>Demo activity · Virtual coins only</span></div>
+    <div class="category-row"><span>Lottery</span><span>Crash</span><span>Slots</span><span>Sports</span><span>Fish</span><span>Casino</span></div>
+    <h3 class="section-title">Lottery</h3>
+    <div class="popular-grid">
+      <button class="game-card" data-period="30 Sec"><b>WINGO</b><strong>30 Sec</strong><span>🎯</span></button>
+      <button class="game-card" data-period="1 Min"><b>WINGO</b><strong>1 Min</strong><span>🎯</span></button>
+      <button class="game-card" data-period="3 Min"><b>WINGO</b><strong>3 Min</strong><span>🎯</span></button>
+      <button class="game-card" data-period="5 Min"><b>WINGO</b><strong>5 Min</strong><span>🎯</span></button>
+    </div>
+    <p class="demo-note">DEMO WEBSITE · No real money, deposits or withdrawals.</p>
+  </section>
+
+  <section class="page" id="game">
+    <div class="game-heading"><button class="back" data-page="home">‹</button><h2 id="gameTitle">Wingo 1 Min</h2><span class="mini-wallet">₹<b id="gameBalance">0.00</b></span></div>
+    <div class="wallet-actions">
+      <button class="fake-action" data-money="withdraw">⬆ Withdraw</button>
+      <button class="fake-action" data-money="deposit">⬇ Deposit</button>
+      <div class="period-box"><small>Period Number</small><b id="period">202612020001</b></div>
+      <div class="period-box"><small>Time remaining</small><b id="countdown">01:00</b></div>
+    </div>
+    <div class="period-tabs">
+      <button data-period="30 Sec">Wingo 30 Sec</button><button class="selected" data-period="1 Min">Wingo 1 Min</button>
+      <button data-period="3 Min">Wingo 3 Min</button><button data-period="5 Min">Wingo 5 Min</button>
+    </div>
+    <div class="color-picks">
+      <button class="green" data-choice="Green">Green</button>
+      <button class="violet" data-choice="Violet">Violet</button>
+      <button class="red" data-choice="Red">Red</button>
+    </div>
+    <div class="number-grid" id="numberGrid"></div>
+    <div class="stake-row"><button class="random" data-choice="Random">Random</button><button data-choice="Big">Big</button><button data-choice="Small">Small</button></div>
+    <div class="demo-note">Virtual demo selections only. No bets or cash prizes.</div>
+    <div class="history-tabs"><button data-history="Game History">Game History</button><button data-history="Chart">Chart</button><button data-history="My History">My History</button></div>
+    <div class="history-panel" id="historyPanel">Demo game history will appear here.</div>
+  </section>
+
+  <section class="page" id="promo">
+    <h2 class="page-title">Promotions</h2>
+    <div class="promo-card"><small>8K.CLUB DEMO</small><h2>WELCOME BONUS</h2><p>Sample promotion banner</p></div>
+    <div class="promo-card"><small>DEMO EVENT</small><h2>MYSTERY BONUSES</h2><p>Virtual preview only — no cash rewards.</p></div>
+  </section>
+
+  <section class="page" id="earn">
+    <h2 class="page-title">Earn</h2>
+    <div class="earn-card"><small>Yesterday's commission</small><h2>₹0.00</h2></div>
+    <div class="earn-stats"><div>This Week <b>₹0.00</b></div><div>Total commission <b>₹0.00</b></div></div>
+    <div class="earn-card"><h3>Invite Friends</h3><p>Demo preview — referrals are not active.</p></div>
+  </section>
+
+  <section class="page" id="profile">
+    <h2 class="page-title">Profile</h2>
+    <div class="profile-card"><div class="avatar large">●</div><b>Demo Member</b><small>Member ID: 8K-DEMO-001</small><h2>₹<span id="profileBalance">0.00</span></h2></div>
+    <div class="profile-list">
+      <button>Notifications　›</button><button>Coupons　›</button><button>Balance Record　›</button>
+      <button>Game History　›</button><button>Game Statistics　›</button><button>Account &amp; Security　›</button>
+      <button>Live Support　›</button><button>Language　 EN　›</button><button>Settings　›</button>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" data-page="home">⌂<small>Home</small></button>
+  <button class="nav-item" data-page="promo">♧<small>Promo</small></button>
+  <button class="nav-game" data-page="game">🎡<small>Game</small></button>
+  <button class="nav-item" data-page="earn">▥<small>Earn</small></button>
+  <button class="nav-item" data-page="profile">●<small>Profile</small></button>
+</nav>
+<script src="app.js"></script>
+</body>
+</html>
